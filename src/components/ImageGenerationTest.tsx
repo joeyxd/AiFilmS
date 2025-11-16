@@ -95,12 +95,16 @@ export const ImageGenerationTest: React.FC = () => {
                 </div>
               )}
 
-              {result.downloadResult && (
-                <div className="text-sm text-green-700 mb-2">
-                  <strong>Download:</strong> {result.downloadResult.success 
-                    ? `✅ Saved as ${result.downloadResult.fileName} (${((result.downloadResult.size || 0) / 1024).toFixed(1)} KB)`
-                    : `❌ Failed: ${result.downloadResult.error}`
-                  }
+              {result.downloadResults && result.downloadResults.length > 0 && (
+                <div className="text-sm text-green-700 mb-2 space-y-1">
+                  <strong className="block">Download Results:</strong>
+                  {result.downloadResults.map((download, index) => (
+                    <div key={index}>
+                      {download.success
+                        ? `✅ Saved as ${download.fileName} (${((download.size || 0) / 1024).toFixed(1)} KB)`
+                        : `❌ Failed: ${download.error}`}
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
@@ -108,15 +112,27 @@ export const ImageGenerationTest: React.FC = () => {
             {result.imageData && (
               <div className="p-4 border border-gray-200 rounded-lg">
                 <h4 className="font-medium mb-2">🖼️ Generated Image Preview:</h4>
-                <img
-                  src={result.imageData}
-                  alt="Generated"
-                  className="max-w-full h-auto rounded border"
-                  onError={(e) => {
-                    console.error('Failed to load image preview')
-                    e.currentTarget.style.display = 'none'
-                  }}
-                />
+                {(() => {
+                  const previewSrc = Array.isArray(result.imageData)
+                    ? result.imageData[0] ?? ''
+                    : result.imageData
+
+                  if (!previewSrc) {
+                    return <p className="text-sm text-gray-500">No preview available</p>
+                  }
+
+                  return (
+                    <img
+                      src={previewSrc}
+                      alt="Generated"
+                      className="max-w-full h-auto rounded border"
+                      onError={(e) => {
+                        console.error('Failed to load image preview')
+                        e.currentTarget.style.display = 'none'
+                      }}
+                    />
+                  )
+                })()}
               </div>
             )}
 

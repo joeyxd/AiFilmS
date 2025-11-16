@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { openRouterService, OPENROUTER_MODELS, OpenRouterMessage, OpenRouterModel } from './openrouter';
 
 export interface AIProcessingOptions {

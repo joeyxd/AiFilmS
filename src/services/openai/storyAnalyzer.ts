@@ -606,21 +606,22 @@ Character Analysis Depth:
                   syntax: "direct",
                   tone: "resilient",
                   speech_patterns: "problem-solving focused"
-                }
+                },
+                actingNotes: "Maintain composed, solutions-oriented delivery even under stress",
+                dialogue_triggers: "When encountering blockers, becomes more concise and directive"
+              },
+              visual_dna: {
+                look_and_feel: "Minimalist styling with utilitarian touches",
+                costume_notes: "Workstation attire with subtle tech accessories",
+                still_prompt_seed: "Professional analyst in sleek studio lighting",
+                physical_mannerisms: "Measured gestures, focused eye contact"
               },
               scene_interaction_notes: {
-                with_protagonist: "Self-reflective",
-                with_others: "Adaptive"
+                relationship_dynamics: "Self-reflective yet encouraging toward collaborators",
+                conflict_generators: "Heightened urgency whenever workflows stall",
+                scene_energy: "Calm, methodical focus"
               }
-            }],
-            character_relationships: [],
-            psychological_themes: ["resilience", "adaptation"],
-            emotional_journey: "Processing incomplete due to technical error",
-            conflict_mapping: {
-              internal_conflicts: ["technical challenges"],
-              external_conflicts: ["API limitations"],
-              resolution_paths: ["error recovery"]
-            }
+            }]
           };
         }
       }

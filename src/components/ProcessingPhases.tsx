@@ -324,6 +324,9 @@ export default function ProcessingPhases({
   storyTitle,
   storyText 
 }: ProcessingPhasesProps) {
+  // These props are reserved for future contextual rendering; mark as used to satisfy TS strict rules
+  void storyTitle;
+  void storyText;
   const [expandedPhases, setExpandedPhases] = useState<Record<string, boolean>>({});
   const [editingPrompt, setEditingPrompt] = useState<string | null>(null);
   const [customPrompt, setCustomPrompt] = useState('');
@@ -460,7 +463,6 @@ export default function ProcessingPhases({
       const override: StoryWorkflowOverride = {
         story_id: storyId,
         step_name: phaseKey,
-        agent_prompt: '', // Keep existing prompt
         selected_model: modelId || undefined,
         is_enabled: true
       };

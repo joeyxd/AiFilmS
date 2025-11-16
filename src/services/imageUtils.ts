@@ -12,25 +12,14 @@ export interface ImageSaveResult {
 
 export class ImageUtilsService {
   private static instance: ImageUtilsService
-  private downloadFolder: string = 'downloaded-images'
 
-  constructor() {
-    // Initialize download folder in browser environment
-    if (typeof window !== 'undefined') {
-      this.initializeDownloadFolder()
-    }
-  }
+  constructor() {}
 
   static getInstance(): ImageUtilsService {
     if (!ImageUtilsService.instance) {
       ImageUtilsService.instance = new ImageUtilsService()
     }
     return ImageUtilsService.instance
-  }
-
-  private initializeDownloadFolder(): void {
-    // In browser environment, we'll use downloads folder or create a virtual one
-    this.downloadFolder = 'downloaded-images'
   }
 
   /**
